@@ -1,0 +1,64 @@
+{
+  "project": "SensorScale",
+  "dataset": {
+    "name": "Xsens human-activity multi-IMU dataset",
+    "recordings": 28,
+    "sensors": 3,
+    "sensor_groups": 84,
+    "records": 662442,
+    "nominal_sampling_rate_hz": 100,
+    "missing_timestamps": 0,
+    "duplicate_timestamps": 0,
+    "missing_measurements": 0
+  },
+  "signal_quality": {
+    "nonfinite_values": 0,
+    "spike_candidates": 250,
+    "frozen_groups": 0,
+    "invalid_quaternion_rows": 0,
+    "groups_passed": 53,
+    "groups_flagged": 31
+  },
+  "controlled_fault_injection": {
+    "scenarios": [
+      "spike",
+      "frozen signal",
+      "non-finite value",
+      "quaternion corruption"
+    ],
+    "mean_f1": 1.0,
+    "interpretation": "Perfect event-level matching on four controlled synthetic scenarios. This is not a measure of general real-world detection accuracy."
+  },
+  "reliability_scoring": {
+    "average_score": 95.24,
+    "accept": 53,
+    "flag": 31,
+    "quarantine": 0,
+    "reject": 0,
+    "interpretation": "Heuristic rule-based scores, not calibrated probabilities or an industry standard."
+  },
+  "scalable_processing": {
+    "partitions": 28,
+    "logical_processors_available": 4,
+    "parallel_workers": 4,
+    "sequential_seconds": 4.9057,
+    "parallel_seconds": 2.5215,
+    "sequential_records_per_second": 135035.93,
+    "parallel_records_per_second": 262718.62,
+    "speedup": 1.946,
+    "decisions_identical": true,
+    "interpretation": "One measured run on the available machine and dataset. Performance may differ on other hardware and workloads."
+  },
+  "testing": {
+    "tests_passed": 32,
+    "test_status": "PASS"
+  },
+  "limitations": [
+    "The source dataset contains human-activity IMU recordings, not robot-mounted sensor recordings.",
+    "The spike detector reports candidate anomalies; some may represent genuine movement.",
+    "Reliability scores use heuristic penalties and are not calibrated probabilities.",
+    "Fault-injection F1 is measured only on four controlled synthetic scenarios.",
+    "The parallel speedup is from one benchmark run and is not a universal performance guarantee.",
+    "No complete end-to-end production deployment or distributed-cluster benchmark is claimed."
+  ]
+}

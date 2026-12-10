@@ -1,112 +1,84 @@
 # SensorScale
-## Multi-IMU Sensor Data Engineering Pipeline
 
-SensorScale is a robotics-oriented sensor data engineering project focused on
-multi-sensor ingestion, time-series validation, data quality assessment,
-fault detection, reliability scoring and scalable processing.
+# SensorScale
+
+A multi-IMU sensor-data validation, reliability scoring, and scalable
+processing pipeline built with Python.
+
+## Overview
+
+SensorScale processes multi-sensor time-series recordings and evaluates
+their data quality before downstream use.
+
+The pipeline includes:
+
+- Multi-IMU dataset ingestion and profiling
+- Timestamp integrity validation
+- Signal-quality checks for non-finite values, spikes, frozen readings,
+  and quaternion validity
+- Controlled synthetic fault injection
+- Per-sensor reliability scoring and data-quality decisions
+- Recording-level Parquet partitioning
+- Sequential versus multiprocessing benchmark
+- Automated tests and evaluation reports
 
 ## Dataset
 
-Source: https://zenodo.org/records/21712401
+The project uses the Xsens human-activity IMU dataset:
 
-The project currently uses Xsens human activity recordings.
+https://zenodo.org/records/21712401
 
-- 28 CSV recordings
-- 3 IMUs: left thigh, pelvis and right thigh
-- 100 Hz nominal sampling frequency, verified from timestamps
-- Quaternion orientation
-- 3-axis angular velocity
-- 3-axis linear acceleration
-- 3-axis magnetic field
+The dataset contains 28 recordings, three IMUs, and 662,442 sensor records.
+The sensors are positioned on the left thigh, pelvis, and right thigh.
 
-The dataset contains human-worn IMUs, not robot-mounted sensors.
+**Important:** This is human-activity IMU data, not robot-mounted sensor
+data. Faults used for controlled testing are injected into synthetic
+copies; the original dataset is preserved.
 
-## Technology Stack
 
-- Python
-- Pandas and NumPy
-- PyArrow and Parquet
-- DuckDB
-- Pytest
-- Matplotlib
+**Important:** The README's run commands assume your Day 1–6 scripts are still present and their dataset paths are configured. Do not commit the raw dataset or generated Parquet data; your `.gitignore` should continue excluding them.
 
-## Day 1 — Multi-IMU Ingestion and Profiling
+## 3. Run Day 7 and verify everything
 
-Implemented:
+Run these commands in the terminal, from the project root:
 
-- CSV ingestion across 28 recordings.
-- Wide-to-long sensor data normalization.
-- Multi-IMU data processing.
-- Timestamp and measurement profiling.
-- Sampling-frequency estimation.
-- Parquet export.
-- JSON dataset profiling.
-- Sensor signal visualization.
-- Automated ingestion tests.
+```bash
+cd ~/projects/sensorscale
+source .venv/bin/activate
 
-### Verified results
+python -m py_compile scripts/run_day07.py
 
-| Metric | Result |
-|---|---:|
-| Recordings | 28 |
-| Sensors per recording | 3 |
-| Total sensor records | 662,442 |
-| Median sampling frequency | 100 Hz |
-| Missing timestamps | 0 |
-| Duplicate timestamps | 0 |
-| Missing measurements | 0 |
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -q
 
-### Generated artifacts
+python -m scripts.run_day07
 
-- `data/processed/xsens_imu.parquet`
-- `reports/day01_dataset_profile.json`
-- `reports/day01_imu_visualization.png`
+ls -lh reports/day07_*
 
-## Project Structure
+## Architecture
 
 ```text
-sensorscale/
-├── data/
-│   ├── raw/
-│   └── processed/
-├── docs/
-│   └── dataset.md
-├── reports/
-├── scripts/
-├── src/
-│   └── sensorscale/
-├── tests/
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
-
-## Running the Project
-
-Run the Day 1 ingestion pipeline:
-
-```bash
-python -m scripts.run_day01
-```
-
-Run tests:
-
-```bash
-PYTHONPATH=. pytest -q
-```
-
-## Data Integrity
-
-Raw recordings are kept separate from processed outputs.
-
-Synthetic or injected faults used for testing will be explicitly labeled
-and evaluated against known fault labels. They will not be represented as
-naturally occurring faults in the source dataset.
-
-## Roadmap
-
-1. Timestamp integrity and sampling-gap detection.
-2. Sensor-level anomaly and fault detection.
-3. Reliability scoring and quarantine decisions.
-4. Scalable processing and performance benchmarking.
-5. Dataset quality evaluation and reproducible releases.
+Xsens CSV recordings
+        |
+        v
+Dataset ingestion and profiling
+        |
+        v
+Timestamp integrity validation
+        |
+        v
+Signal-quality validation
+        |
+        v
+Controlled fault-injection evaluation
+        |
+        v
+Reliability scoring and decisions
+        |
+        v
+Recording-level Parquet partitions
+        |
+        v
+Sequential / parallel processing
+        |
+        v
+Reports, metrics, and visualizations
