@@ -1,0 +1,6 @@
+source_file,sensor_name,event_type,channel,row_position,measured_value,score,classified_fault,scenario
+synthetic_day04.csv,test_imu,isolated_signal_spike,angular_velocity_x,250,100.0,1471.6367481081522,spike,spike
+synthetic_day04.csv,test_imu,repeated_sensor_readings,all_measurement_channels,,,121.0,frozen,frozen
+synthetic_day04.csv,test_imu,nonfinite_measurement,linear_acceleration_x,250,,,nonfinite,nonfinite
+synthetic_day04.csv,test_imu,isolated_signal_spike,orientation_w,250,2.0,22517998136852.48,spike,quaternion
+synthetic_day04.csv,test_imu,invalid_quaternion_norm,quaternion,250,2.0,1.0,quaternion,quaternion

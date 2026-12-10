@@ -1,0 +1,59 @@
+{
+  "project": "SensorScale",
+  "day": 4,
+  "dataset_type": "synthetic controlled test data",
+  "original_xsens_data_modified": false,
+  "records_per_scenario": 500,
+  "sampling_frequency_hz": 100,
+  "baseline_event_count": 0,
+  "fault_results": [
+    {
+      "fault": "spike",
+      "detected": true,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "total_events": 1
+    },
+    {
+      "fault": "frozen",
+      "detected": true,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "total_events": 1
+    },
+    {
+      "fault": "nonfinite",
+      "detected": true,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "total_events": 1
+    },
+    {
+      "fault": "quaternion",
+      "detected": true,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "total_events": 2
+    }
+  ],
+  "all_faults_detected": true,
+  "mean_precision": 1.0,
+  "mean_recall": 1.0,
+  "mean_f1": 1.0
+}

@@ -172,7 +172,19 @@ def validate_signal_quality(
         group = group.sort_values("timestamp_s", kind="stable")
 
         values = group[measurement_columns].to_numpy(dtype=float)
-        nonfinite_values = int((~np.isfinite(values)).sum())
+        nonfinite_mask = ~np.isfinite(values)
+        nonfinite_values = int(nonfinite_mask.sum())
+
+        for row_position, column_index in np.argwhere(nonfinite_mask):
+            events.append({
+                "source_file": str(source_file),
+                "sensor_name": str(sensor_name),
+                "event_type": "nonfinite_measurement",
+                "channel": str(measurement_columns[column_index]),
+                "row_position": int(row_position),
+                "measured_value": None,
+                "score": None,
+            })
 
         spike_count = 0
 
