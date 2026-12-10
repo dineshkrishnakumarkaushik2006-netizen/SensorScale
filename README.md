@@ -1,58 +1,27 @@
 # SensorScale
 
-# SensorScale
+A multi-IMU sensor-data validation, reliability-scoring, and parallel-processing pipeline in Python.
 
-A multi-IMU sensor-data validation, reliability scoring, and scalable
-processing pipeline built with Python.
+SensorScale ingests multi-sensor time-series recordings, evaluates their data quality, and writes clean, partitioned output for downstream use.
 
-## Overview
-
-SensorScale processes multi-sensor time-series recordings and evaluates
-their data quality before downstream use.
-
-The pipeline includes:
+## Features
 
 - Multi-IMU dataset ingestion and profiling
-- Timestamp integrity validation
-- Signal-quality checks for non-finite values, spikes, frozen readings,
-  and quaternion validity
-- Controlled synthetic fault injection
-- Per-sensor reliability scoring and data-quality decisions
+- Timestamp integrity validation (gaps, duplicates, non-monotonic samples)
+- Signal-quality checks: non-finite values, spikes, frozen readings, quaternion validity
+- Controlled synthetic fault injection for evaluating the detectors
+- Per-sensor reliability scoring and accept / review / reject decisions
 - Recording-level Parquet partitioning
-- Sequential versus multiprocessing benchmark
-- Automated tests and evaluation reports
+- Sequential vs. multiprocessing benchmark
+- Automated tests, evaluation reports, and visualizations
 
 ## Dataset
 
-The project uses the Xsens human-activity IMU dataset:
+SensorScale is developed against the [Xsens human-activity IMU dataset](https://zenodo.org/records/21712401): 28 recordings, 3 IMUs (left thigh, pelvis, right thigh), 662,442 sensor records.
 
-https://zenodo.org/records/21712401
+> **Note:** This is human-activity IMU data, not robot-mounted sensor data. Faults used for testing are injected into synthetic copies; the original dataset is never modified.
 
-The dataset contains 28 recordings, three IMUs, and 662,442 sensor records.
-The sensors are positioned on the left thigh, pelvis, and right thigh.
-
-**Important:** This is human-activity IMU data, not robot-mounted sensor
-data. Faults used for controlled testing are injected into synthetic
-copies; the original dataset is preserved.
-
-
-**Important:** The README's run commands assume your Day 1–6 scripts are still present and their dataset paths are configured. Do not commit the raw dataset or generated Parquet data; your `.gitignore` should continue excluding them.
-
-## 3. Run Day 7 and verify everything
-
-Run these commands in the terminal, from the project root:
-
-```bash
-cd ~/projects/sensorscale
-source .venv/bin/activate
-
-python -m py_compile scripts/run_day07.py
-
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -q
-
-python -m scripts.run_day07
-
-ls -lh reports/day07_*
+The raw dataset and generated Parquet output are not committed (see `.gitignore`). Download the dataset from Zenodo and place it in the data directory configured in `src/sensorscale/config.py`.
 
 ## Architecture
 
@@ -82,3 +51,62 @@ Sequential / parallel processing
         |
         v
 Reports, metrics, and visualizations
+```
+
+## Installation
+
+```bash
+git clone https://github.com/dineshkrishnakumarkaushik2006-netizen/SensorScale.git
+cd SensorScale
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Usage
+
+Run the test suite:
+
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -q
+```
+
+Run the full pipeline, including the sequential vs. parallel benchmark:
+
+```bash
+python -m scripts.run_pipeline
+```
+
+Reports and figures are written to `reports/`.
+
+## Project layout
+
+```text
+src/sensorscale/   core library (ingestion, validation, scoring, partitioning)
+scripts/           runnable entry points
+tests/             unit and integration tests
+reports/           generated metrics, figures, and benchmark output
+docs/              design notes
+```
+
+## Results
+
+<!-- Fill these in from the files in reports/ -->
+
+| Metric | Value |
+| --- | --- |
+| Records processed | 662,442 |
+| Fault-detection precision / recall (injected faults) | TODO |
+| Sequential runtime | TODO |
+| Parallel runtime (N workers) | TODO |
+| Speedup | TODO |
+
+## Limitations
+
+- Evaluated on a single dataset of human-activity IMU recordings.
+- Fault detectors are threshold-based and tuned on injected synthetic faults, so real-world fault behaviour may differ.
+- Processing runs on a single machine; it is not a distributed system.
+
+## License
+
+Add a license file (e.g. MIT) and reference it here.
