@@ -1,0 +1,16 @@
+{
+  "recordings_checked": 28,
+  "sensors_checked": 3,
+  "recording_sensor_groups_checked": 84,
+  "rows_checked": 662442,
+  "measurement_channels": 13,
+  "quaternion_validation_available": true,
+  "nonfinite_values": 0,
+  "spike_count": 18485,
+  "frozen_groups": 0,
+  "invalid_quaternion_rows": 0,
+  "flagged_groups": 81,
+  "passed_groups": 3,
+  "detected_events": 18485,
+  "status": "FLAG"
+}
