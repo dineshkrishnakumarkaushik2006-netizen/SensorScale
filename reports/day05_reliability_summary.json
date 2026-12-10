@@ -1,0 +1,20 @@
+{
+  "groups_scored": 84,
+  "average_reliability_score": 95.24,
+  "minimum_reliability_score": 80,
+  "maximum_reliability_score": 100,
+  "decision_counts": {
+    "ACCEPT": 53,
+    "FLAG": 31,
+    "QUARANTINE": 0,
+    "REJECT": 0
+  },
+  "scoring_policy": {
+    "score_range": "0-100",
+    "accept": "95-100 with no detected issues",
+    "flag": "80-94, or 95-100 with detected issues",
+    "quarantine": "60-79",
+    "reject": "0-59",
+    "note": "Heuristic engineering score, not a calibrated probability of sensor correctness."
+  }
+}
