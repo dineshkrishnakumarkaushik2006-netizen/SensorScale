@@ -1,0 +1,47 @@
+{
+  "dataset": "data/processed/xsens_imu.parquet",
+  "dataset_size_bytes": 60019980,
+  "dataset_size_mb": 57.24,
+  "partition_data_size_bytes": 71145358,
+  "total_records": 662442,
+  "recording_partitions": 28,
+  "logical_processors_available": 4,
+  "parallel_workers": 4,
+  "partition_preparation_seconds": 1.8172,
+  "sequential": {
+    "processing_seconds": 4.9057,
+    "records_processed": 662442,
+    "groups_processed": 84,
+    "records_per_second": 135035.93,
+    "throughput_mb_per_second": 13.83,
+    "decision_counts": {
+      "ACCEPT": 53,
+      "FLAG": 31,
+      "QUARANTINE": 0,
+      "REJECT": 0
+    }
+  },
+  "parallel": {
+    "processing_seconds": 2.5215,
+    "records_processed": 662442,
+    "groups_processed": 84,
+    "records_per_second": 262718.62,
+    "throughput_mb_per_second": 26.91,
+    "decision_counts": {
+      "ACCEPT": 53,
+      "FLAG": 31,
+      "QUARANTINE": 0,
+      "REJECT": 0
+    }
+  },
+  "parallel_speedup": 1.946,
+  "parallel_faster_than_sequential": true,
+  "decisions_identical": true,
+  "benchmark_notes": [
+    "Partition preparation is measured separately.",
+    "Processing timings include reading partition files and validation.",
+    "Throughput uses the combined size of the partition files read.",
+    "Parallel speedup is measured on this machine and dataset.",
+    "A slower parallel result is valid benchmark evidence."
+  ]
+}

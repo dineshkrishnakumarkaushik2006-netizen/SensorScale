@@ -1,0 +1,85 @@
+source_file,sensor_name,records,missing_timestamps,duplicate_timestamps,non_monotonic_intervals,sampling_gaps,short_intervals,irregular_intervals,nonfinite_values,spike_count,invalid_quaternion_rows,frozen_run_detected,longest_identical_run,timestamp_penalty,signal_penalty,reliability_score,decision,reasons
+Sit_1.csv,left_thigh,6046,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_1.csv,pelvis,6046,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_1.csv,right_thigh,6046,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_2.csv,left_thigh,6032,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_2.csv,pelvis,6032,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_2.csv,right_thigh,6032,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_3.csv,left_thigh,6041,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_3.csv,pelvis,6041,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_3.csv,right_thigh,6041,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_to_Stand_cycle_1.csv,left_thigh,10141,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_to_Stand_cycle_1.csv,pelvis,10141,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_to_Stand_cycle_1.csv,right_thigh,10141,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_to_Stand_cycle_2.csv,left_thigh,10183,0,0,0,0,0,0,0,1,0,False,1,0,2,98,FLAG,spike_count=1
+Sit_to_Stand_cycle_2.csv,pelvis,10183,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_to_Stand_cycle_2.csv,right_thigh,10183,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_to_Stand_cycle_3.csv,left_thigh,10126,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_to_Stand_cycle_3.csv,pelvis,10126,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Sit_to_Stand_cycle_3.csv,right_thigh,10126,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Squat_1.csv,left_thigh,7771,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Squat_1.csv,pelvis,7771,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Squat_1.csv,right_thigh,7771,0,0,0,0,0,0,0,1,0,False,1,0,2,98,FLAG,spike_count=1
+Squat_2.csv,left_thigh,8116,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Squat_2.csv,pelvis,8116,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Squat_2.csv,right_thigh,8116,0,0,0,0,0,0,0,1,0,False,1,0,2,98,FLAG,spike_count=1
+Squat_3.csv,left_thigh,8075,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Squat_3.csv,pelvis,8075,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Squat_3.csv,right_thigh,8075,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Squat_4.csv,left_thigh,8439,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Squat_4.csv,pelvis,8439,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Squat_4.csv,right_thigh,8439,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stairs_cycle_1.csv,left_thigh,9970,0,0,0,0,0,0,0,17,0,False,1,0,20,80,FLAG,spike_count=17
+Stairs_cycle_1.csv,pelvis,9970,0,0,0,0,0,0,0,12,0,False,1,0,20,80,FLAG,spike_count=12
+Stairs_cycle_1.csv,right_thigh,9970,0,0,0,0,0,0,0,8,0,False,1,0,16,84,FLAG,spike_count=8
+Stairs_cycle_2.csv,left_thigh,10033,0,0,0,0,0,0,0,24,0,False,1,0,20,80,FLAG,spike_count=24
+Stairs_cycle_2.csv,pelvis,10033,0,0,0,0,0,0,0,11,0,False,1,0,20,80,FLAG,spike_count=11
+Stairs_cycle_2.csv,right_thigh,10033,0,0,0,0,0,0,0,15,0,False,1,0,20,80,FLAG,spike_count=15
+Stairs_cycle_3.csv,left_thigh,10400,0,0,0,0,0,0,0,14,0,False,1,0,20,80,FLAG,spike_count=14
+Stairs_cycle_3.csv,pelvis,10400,0,0,0,0,0,0,0,17,0,False,1,0,20,80,FLAG,spike_count=17
+Stairs_cycle_3.csv,right_thigh,10400,0,0,0,0,0,0,0,8,0,False,1,0,16,84,FLAG,spike_count=8
+Stairs_cycle_4.csv,left_thigh,10284,0,0,0,0,0,0,0,13,0,False,1,0,20,80,FLAG,spike_count=13
+Stairs_cycle_4.csv,pelvis,10284,0,0,0,0,0,0,0,13,0,False,1,0,20,80,FLAG,spike_count=13
+Stairs_cycle_4.csv,right_thigh,10284,0,0,0,0,0,0,0,11,0,False,1,0,20,80,FLAG,spike_count=11
+Stand_1.csv,left_thigh,6050,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stand_1.csv,pelvis,6050,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stand_1.csv,right_thigh,6050,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stand_2.csv,left_thigh,6024,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stand_2.csv,pelvis,6024,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stand_2.csv,right_thigh,6024,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stand_3.csv,left_thigh,6031,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stand_3.csv,pelvis,6031,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stand_3.csv,right_thigh,6031,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stoop_1.csv,left_thigh,8467,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stoop_1.csv,pelvis,8467,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stoop_1.csv,right_thigh,8467,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stoop_2.csv,left_thigh,8357,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stoop_2.csv,pelvis,8357,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stoop_2.csv,right_thigh,8357,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stoop_3.csv,left_thigh,8223,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stoop_3.csv,pelvis,8223,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stoop_3.csv,right_thigh,8223,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stoop_4.csv,left_thigh,8253,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stoop_4.csv,pelvis,8253,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Stoop_4.csv,right_thigh,8253,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Turning_L_1.csv,left_thigh,6413,0,0,0,0,0,0,0,4,0,False,1,0,8,92,FLAG,spike_count=4
+Turning_L_1.csv,pelvis,6413,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Turning_L_1.csv,right_thigh,6413,0,0,0,0,0,0,0,1,0,False,1,0,2,98,FLAG,spike_count=1
+Turning_L_2.csv,left_thigh,6491,0,0,0,0,0,0,0,1,0,False,1,0,2,98,FLAG,spike_count=1
+Turning_L_2.csv,pelvis,6491,0,0,0,0,0,0,0,1,0,False,1,0,2,98,FLAG,spike_count=1
+Turning_L_2.csv,right_thigh,6491,0,0,0,0,0,0,0,1,0,False,1,0,2,98,FLAG,spike_count=1
+Turning_R_1.csv,left_thigh,6519,0,0,0,0,0,0,0,6,0,False,1,0,12,88,FLAG,spike_count=6
+Turning_R_1.csv,pelvis,6519,0,0,0,0,0,0,0,1,0,False,1,0,2,98,FLAG,spike_count=1
+Turning_R_1.csv,right_thigh,6519,0,0,0,0,0,0,0,2,0,False,1,0,4,96,FLAG,spike_count=2
+Turning_R_2.csv,left_thigh,6711,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Turning_R_2.csv,pelvis,6711,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Turning_R_2.csv,right_thigh,6711,0,0,0,0,0,0,0,3,0,False,1,0,6,94,FLAG,spike_count=3
+Walk_1.csv,left_thigh,7232,0,0,0,0,0,0,0,11,0,False,1,0,20,80,FLAG,spike_count=11
+Walk_1.csv,pelvis,7232,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Walk_1.csv,right_thigh,7232,0,0,0,0,0,0,0,10,0,False,1,0,20,80,FLAG,spike_count=10
+Walk_2.csv,left_thigh,7204,0,0,0,0,0,0,0,12,0,False,1,0,20,80,FLAG,spike_count=12
+Walk_2.csv,pelvis,7204,0,0,0,0,0,0,0,0,0,False,1,0,0,100,ACCEPT,No detected issues
+Walk_2.csv,right_thigh,7204,0,0,0,0,0,0,0,9,0,False,1,0,18,82,FLAG,spike_count=9
+Walk_3.csv,left_thigh,7182,0,0,0,0,0,0,0,8,0,False,1,0,16,84,FLAG,spike_count=8
+Walk_3.csv,pelvis,7182,0,0,0,0,0,0,0,4,0,False,1,0,8,92,FLAG,spike_count=4
+Walk_3.csv,right_thigh,7182,0,0,0,0,0,0,0,10,0,False,1,0,20,80,FLAG,spike_count=10
