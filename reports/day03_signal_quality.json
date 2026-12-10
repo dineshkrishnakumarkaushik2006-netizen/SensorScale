@@ -6,11 +6,11 @@
   "measurement_channels": 13,
   "quaternion_validation_available": true,
   "nonfinite_values": 0,
-  "spike_count": 18485,
+  "spike_count": 250,
   "frozen_groups": 0,
   "invalid_quaternion_rows": 0,
-  "flagged_groups": 81,
-  "passed_groups": 3,
-  "detected_events": 18485,
+  "flagged_groups": 31,
+  "passed_groups": 53,
+  "detected_events": 250,
   "status": "FLAG"
 }

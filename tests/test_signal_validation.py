@@ -31,6 +31,37 @@ def test_clean_data_passes():
     assert result["summary"]["flagged_groups"] == 0
 
 
+def test_smooth_movement_does_not_create_spikes():
+    df = make_clean_data(rows=500)
+    time = np.arange(len(df)) * 0.01
+
+    df["angular_velocity_x"] = np.sin(2 * np.pi * 0.5 * time)
+    df["angular_velocity_y"] = np.sin(2 * np.pi * 0.25 * time)
+    df["linear_acceleration_x"] = 0.5 * np.sin(
+        2 * np.pi * 0.2 * time
+    )
+
+    result = validate_signal_quality(df)
+
+    assert result["summary"]["spike_count"] == 0
+
+
+def test_large_isolated_spike_is_detected():
+    df = make_clean_data(rows=500)
+
+    # A stable baseline with one deliberately injected impulse.
+    df["angular_velocity_x"] = 0.0
+    df.loc[250, "angular_velocity_x"] = 100.0
+
+    result = validate_signal_quality(df)
+
+    assert result["summary"]["spike_count"] > 0
+    assert (
+        "isolated_signal_spike"
+        in result["events"]["event_type"].values
+    )
+
+
 def test_nonfinite_sensor_value_is_detected():
     df = make_clean_data()
     df.loc[20, "angular_velocity_x"] = np.nan
@@ -39,16 +70,6 @@ def test_nonfinite_sensor_value_is_detected():
 
     assert result["summary"]["nonfinite_values"] == 1
     assert result["summary"]["status"] == "FLAG"
-
-
-def test_large_signal_spike_is_detected():
-    df = make_clean_data(rows=500)
-    df.loc[250, "angular_velocity_x"] = 100.0
-
-    result = validate_signal_quality(df)
-
-    assert result["summary"]["spike_count"] > 0
-    assert "signal_spike" in result["events"]["event_type"].values
 
 
 def test_repeated_complete_sensor_readings_are_detected():
@@ -60,13 +81,17 @@ def test_repeated_complete_sensor_readings_are_detected():
     ]
 
     frozen_values = df.loc[50, measurement_columns].to_numpy()
+
     for row in range(50, 160):
         df.loc[row, measurement_columns] = frozen_values
 
     result = validate_signal_quality(df, frozen_window=100)
 
     assert result["summary"]["frozen_groups"] == 1
-    assert "repeated_sensor_readings" in result["events"]["event_type"].values
+    assert (
+        "repeated_sensor_readings"
+        in result["events"]["event_type"].values
+    )
 
 
 def test_invalid_quaternion_norm_is_detected():
@@ -76,7 +101,10 @@ def test_invalid_quaternion_norm_is_detected():
     result = validate_signal_quality(df)
 
     assert result["summary"]["invalid_quaternion_rows"] == 1
-    assert "invalid_quaternion_norm" in result["events"]["event_type"].values
+    assert (
+        "invalid_quaternion_norm"
+        in result["events"]["event_type"].values
+    )
 
 
 def test_input_dataframe_is_not_modified():

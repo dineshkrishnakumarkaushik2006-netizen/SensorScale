@@ -10,7 +10,6 @@ REQUIRED_COLUMNS = {"source_file", "sensor_name", "timestamp_s"}
 
 
 def _find_quaternion_columns(columns):
-    """Find quaternion/orientation components named with w, x, y and z."""
     found = {}
 
     for column in columns:
@@ -29,7 +28,7 @@ def _find_quaternion_columns(columns):
 
 
 def _longest_identical_run(values):
-    """Return the longest run of exactly identical consecutive sensor rows."""
+    """Longest run of exactly identical consecutive measurement rows."""
     if len(values) == 0:
         return 0
 
@@ -48,6 +47,81 @@ def _longest_identical_run(values):
     return longest
 
 
+def _detect_isolated_spikes(signal, threshold):
+    """Detect extreme single-sample impulses with a local return-to-baseline."""
+    signal = np.asarray(signal, dtype=float)
+
+    if len(signal) < 5:
+        return []
+
+    valid = (
+        np.isfinite(signal[:-2])
+        & np.isfinite(signal[1:-1])
+        & np.isfinite(signal[2:])
+    )
+    centers = np.flatnonzero(valid) + 1
+
+    if len(centers) < 10:
+        return []
+
+    left = signal[centers - 1]
+    center = signal[centers]
+    right = signal[centers + 1]
+
+    finite_signal = signal[np.isfinite(signal)]
+    if len(finite_signal) < 5:
+        return []
+
+    q25, q75 = np.percentile(finite_signal, [25, 75])
+    channel_iqr = float(q75 - q25)
+
+    numerical_floor = (
+        np.finfo(float).eps
+        * max(1.0, float(np.max(np.abs(finite_signal))))
+        * 100.0
+    )
+
+    baseline_difference = np.abs(left - right)
+    baseline_limit = max(0.10 * channel_iqr, numerical_floor)
+
+    residuals = center - (left + right) / 2.0
+    residual_median = float(np.median(residuals))
+    residual_mad = float(np.median(np.abs(residuals - residual_median)))
+
+    robust_noise_scale = 1.4826 * residual_mad
+    scale = max(
+        robust_noise_scale,
+        0.10 * channel_iqr,
+        numerical_floor,
+    )
+
+    scores = np.abs(residuals - residual_median) / scale
+
+    candidates = np.flatnonzero(
+        (scores > threshold)
+        & (baseline_difference <= baseline_limit)
+    )
+
+    detections = []
+
+    for index in candidates:
+        is_local_maximum = (
+            (index == 0 or scores[index] >= scores[index - 1])
+            and (
+                index == len(scores) - 1
+                or scores[index] >= scores[index + 1]
+            )
+        )
+
+        if is_local_maximum:
+            detections.append({
+                "position": int(centers[index]),
+                "score": float(scores[index]),
+            })
+
+    return detections
+
+
 def validate_signal_quality(
     df,
     frozen_window=100,
@@ -57,10 +131,11 @@ def validate_signal_quality(
     """
     Validate numerical sensor signals independently per recording and sensor.
 
-    Spike detection uses robust statistics on consecutive differences.
-    Frozen detection requires the entire sensor measurement row to repeat
-    exactly for at least frozen_window consecutive samples.
-    Quaternion validation checks whether the quaternion norm is near 1.
+    Checks:
+    - Non-finite measurement values.
+    - Isolated signal impulses using neighbour-based prediction.
+    - Long runs of exactly repeated complete sensor readings.
+    - Quaternion norms outside the configured tolerance.
 
     The input DataFrame is never modified.
     """
@@ -97,58 +172,38 @@ def validate_signal_quality(
         group = group.sort_values("timestamp_s", kind="stable")
 
         values = group[measurement_columns].to_numpy(dtype=float)
-        finite_mask = np.isfinite(values)
-
-        nonfinite_values = int((~finite_mask).sum())
-
-        # Replace non-finite values only in this temporary analysis array.
-        # The source DataFrame and stored dataset remain unchanged.
-        analysis_values = values.copy()
-        analysis_values[~finite_mask] = np.nan
+        nonfinite_values = int((~np.isfinite(values)).sum())
 
         spike_count = 0
 
-        # Detect unusually large changes between consecutive samples.
         for column_index, column_name in enumerate(measurement_columns):
-            signal = analysis_values[:, column_index]
-            differences = np.diff(signal)
-            differences = differences[np.isfinite(differences)]
-
-            if len(differences) < 10:
-                continue
-
-            median_difference = float(np.median(differences))
-            mad = float(np.median(np.abs(differences - median_difference)))
-            robust_scale = 1.4826 * mad
-
-            # If the signal has effectively no variation, do not invent
-            # a scale or produce unreliable spike detections.
-            if not np.isfinite(robust_scale) or robust_scale <= 1e-12:
-                continue
-
-            robust_z = np.abs(differences - median_difference) / robust_scale
-            spike_positions = np.flatnonzero(
-                robust_z > spike_z_threshold
+            signal = values[:, column_index]
+            detections = _detect_isolated_spikes(
+                signal, spike_z_threshold
             )
 
-            for position in spike_positions:
+            for detection in detections:
                 spike_count += 1
+                position = detection["position"]
+
                 events.append({
                     "source_file": str(source_file),
                     "sensor_name": str(sensor_name),
-                    "event_type": "signal_spike",
+                    "event_type": "isolated_signal_spike",
                     "channel": str(column_name),
-                    "row_position": int(position + 1),
-                    "measured_value": float(signal[position + 1])
-                    if np.isfinite(signal[position + 1]) else None,
-                    "score": float(robust_z[position]),
+                    "row_position": position,
+                    "measured_value": (
+                        float(signal[position])
+                        if np.isfinite(signal[position])
+                        else None
+                    ),
+                    "score": detection["score"],
                 })
 
-        # A frozen sensor is flagged only when its complete measurement
-        # vector repeats exactly for a long consecutive run.
         longest_frozen_run = _longest_identical_run(values)
+        frozen_detected = longest_frozen_run >= frozen_window
 
-        if longest_frozen_run >= frozen_window:
+        if frozen_detected:
             events.append({
                 "source_file": str(source_file),
                 "sensor_name": str(sensor_name),
@@ -159,12 +214,15 @@ def validate_signal_quality(
                 "score": float(longest_frozen_run),
             })
 
-        # Quaternions should have a norm close to 1.
         invalid_quaternion_rows = 0
 
         if quaternion_columns:
-            quaternion_values = group[quaternion_columns].to_numpy(dtype=float)
-            quaternion_finite = np.isfinite(quaternion_values).all(axis=1)
+            quaternion_values = group[quaternion_columns].to_numpy(
+                dtype=float
+            )
+            quaternion_finite = np.isfinite(
+                quaternion_values
+            ).all(axis=1)
 
             norms = np.full(len(group), np.nan)
             norms[quaternion_finite] = np.linalg.norm(
@@ -194,7 +252,7 @@ def validate_signal_quality(
             if (
                 nonfinite_values > 0
                 or spike_count > 0
-                or longest_frozen_run >= frozen_window
+                or frozen_detected
                 or invalid_quaternion_rows > 0
             )
             else "PASS"
@@ -208,14 +266,13 @@ def validate_signal_quality(
             "nonfinite_values": nonfinite_values,
             "spike_count": spike_count,
             "longest_identical_run": int(longest_frozen_run),
-            "frozen_run_detected": bool(
-                longest_frozen_run >= frozen_window
-            ),
+            "frozen_run_detected": bool(frozen_detected),
             "invalid_quaternion_rows": invalid_quaternion_rows,
             "status": status,
         })
 
     group_report = pd.DataFrame(groups)
+
     event_columns = [
         "source_file",
         "sensor_name",
